@@ -153,6 +153,14 @@ a.tag:hover{text-decoration:none;filter:brightness(1.1)}
 .case-card .figure small{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-top:4px}
 .case-card .go{font-weight:700}
 
+/* ───────── блог: список /blog и статья ───────── */
+.post-card h2{font-size:19px;line-height:1.3;margin:0}
+.post-card h2 a{color:var(--ink)}
+.post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;font-size:14px;color:var(--ink-soft)}
+.post-byline{color:var(--ink-soft);font-size:15px}
+.case-body>h3{font-size:18px;margin:26px 0 10px}
+.post-cta{margin-top:36px}
+
 /* ───────── страница кейса ───────── */
 .case-hero{background:var(--paper);padding:40px 0 32px}
 .case-hero h1{font-size:clamp(26px,3.6vw,42px);max-width:900px;margin:12px 0 22px}

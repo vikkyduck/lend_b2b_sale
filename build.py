@@ -665,9 +665,32 @@ def product_names(last=", "):
     names = [n if n[:2].isupper() else n[0].lower() + n[1:] for n in (p["name"] for p in PRODUCTS)]
     return ", ".join(names[:-1]) + last + names[-1]
 
+# ─────────────────────────────── блог ───────────────────────────────
+# Раздел /blog/: список статей и страница каждой статьи. Пока статей нет, страница раздела закрыта от поиска
+# и не входит в карту сайта; с первой статьей открывается сама.
+BLOG_DIR = "blog"
+# Статья — одна запись. Порядок в списке не важен: в разделе статьи идут по дате, новые сверху.
+#   slug — адрес /blog/<slug>.html; title — <title> под поисковый спрос; h1 — заголовок на странице;
+#   desc — description и анонс в списке статей; date — дата публикации ГГГГ-ММ-ДД; updated — дата заметной правки (можно не указывать);
+#   product — метка продукта (strat, ai, edu): к нему ведет кнопка в конце статьи; cta — подпись кнопки (по умолчанию название продукта);
+#   lead — первый абзац; blocks — текст теми же блоками, что у кейсов: ("h2", …), ("h3", …), ("p", …), ("list", […]), ("callout", …), ("figure", …);
+#   faq — [(вопрос, ответ), …] — раздел «Частые вопросы» в конце (можно не указывать);
+#   related — slug других статей, cases — slug кейсов по теме (можно не указывать)
+POSTS = [
+ # dict(slug="strategicheskaya-sessiya", product="strat", date="2026-12-20",
+ #      title="Стратегическая сессия: что это, как провести, этапы и итоги",
+ #      h1="Стратегическая сессия: что это и как ее провести",
+ #      desc="Что такое стратегическая сессия простыми словами, когда она нужна, кто участвует, как проходят подготовка, день сессии и работа с итогами.",
+ #      lead="…",
+ #      blocks=[("h2", "Что такое стратегическая сессия простыми словами"), ("p", "…")],
+ #      faq=[("Чем стратсессия отличается от совещания?", "…")],
+ #      cases=["strat-workshop", "partner-strat-session"]),
+]
+
 # Порядок кейсов везде один — порядок в CASES (новые сверху). Индексы для связей:
 CASE_BY_SLUG = {c["slug"]: c for c in CASES}
 PRODUCT_BY_TAG = {p["tag"]: p for p in PRODUCTS}
+POST_BY_SLUG = {p["slug"]: p for p in POSTS}
 
 # ─────────────────────────────── шаблоны ───────────────────────────────
 def esc(s): return html.escape(s, quote=False)
@@ -679,6 +702,15 @@ def nd(s):
 
 def case_path(c): return f"/cases/{c['slug']}.html"
 def product_path(p): return f"/products/{p['slug']}.html"
+BLOG_PATH = f"/{BLOG_DIR}/"
+def post_path(p): return f"{BLOG_PATH}{p['slug']}.html"
+
+MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня",
+          "июля", "августа", "сентября", "октября", "ноября", "декабря"]
+def ru_date(iso):
+    """2026-12-11 → 11 декабря 2026"""
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
 
 def tags_of(c):
     """Кейс может относиться к нескольким категориям: tags=[...] или один tag."""
@@ -701,6 +733,17 @@ def check_data():
             if k not in TAGS: raise ValueError(f"кейс {c['slug']}: неизвестный тег {k}")
         for s in c.get("related", []):
             if s not in CASE_BY_SLUG: raise ValueError(f"кейс {c['slug']}: related → нет кейса {s}")
+    if len(POST_BY_SLUG) != len(POSTS): raise ValueError("блог: две статьи с одним slug")
+    for p in POSTS:
+        for k in ("slug", "title", "h1", "desc", "date", "product", "lead", "blocks"):
+            if not p.get(k): raise ValueError(f"статья {p.get('slug')}: не заполнено поле {k}")
+        for k in ("date", "updated"):
+            if p.get(k): datetime.date.fromisoformat(p[k])  # ГГГГ-ММ-ДД, иначе ошибка сборки
+        if p["product"] not in PRODUCT_BY_TAG: raise ValueError(f"статья {p['slug']}: неизвестный продукт {p['product']}")
+        for s in p.get("related", []):
+            if s not in POST_BY_SLUG: raise ValueError(f"статья {p['slug']}: related → нет статьи {s}")
+        for s in p.get("cases", []):
+            if s not in CASE_BY_SLUG: raise ValueError(f"статья {p['slug']}: cases → нет кейса {s}")
 
 # ─── общие куски разметки (плитка, шаг, цифры, цитата, картинка) ───
 def case_tile(c):
@@ -792,6 +835,7 @@ def page(title, body, desc="", head=""):
     <nav class="nav">
       <a href="/#products">Продукты</a>
       <a href="/cases/">Кейсы</a>
+      <a href="{BLOG_PATH}">Блог</a>
       <a href="/#book">Книга</a>
       <a href="/#about">Обо мне</a>
     </nav>
@@ -1111,14 +1155,17 @@ def _block_items(items):
     flush()
     return ''.join(out)
 
-def render_case_blocks(blocks):
-    out, first_h2 = [], True
+def render_case_blocks(blocks, flush_top=True):
+    """flush_top — первый h2 без отступа сверху (текст начинается с него); у статьи перед ним лид-абзац"""
+    out, first_h2 = [], flush_top
     for b in blocks:
         kind = b[0]
         if kind == "h2":
             top = ' style="margin-top:0"' if first_h2 else ""
             out.append(f'    <h2{top}>{esc(b[1])}</h2>')
             first_h2 = False
+        elif kind == "h3":
+            out.append(f'    <h3>{esc(b[1])}</h3>')
         elif kind == "p":  # ("p", text) или ("p", жирное начало, text)
             if len(b) == 3:
                 out.append(f'    <p><b>{esc(b[1])}</b>{" " + esc(b[2]) if b[2] else ""}</p>')
@@ -1314,6 +1361,93 @@ def build_product(p):
     )
     return page(f"{p['h1']} — {AUTHOR}", body, p["short"], head=ld)
 
+# ─────────────────────────────── блог: /blog/ и статьи ───────────────────────────────
+LD_BLOG = {"@id": SITE + BLOG_PATH + "#blog"}
+
+def posts_by_date():
+    return sorted(POSTS, key=lambda p: p["date"], reverse=True)
+
+def post_tile(p):
+    """Плитка статьи в «Читать дальше» — та же, что у кейса"""
+    return (f'      <a class="case-tile" href="{post_path(p)}">{tag_html(p["product"])}'
+            f'<span class="client">{esc(p["h1"])}</span><span class="arrow">→</span></a>')
+
+def build_blog_hub():
+    cards = "\n".join(f"""      <article class="case-card post-card">
+        <div class="post-meta">{tag_html(p['product'])}<time datetime="{p['date']}">{ru_date(p['date'])}</time></div>
+        <h2><a href="{post_path(p)}">{esc(p['h1'])}</a></h2>
+        <p class="task">{esc(nd(p['desc']))}</p>
+        <a class="go" href="{post_path(p)}">Читать статью →</a>
+      </article>""" for p in posts_by_date())
+    listing = (f'    <div class="cases-cards">\n{cards}\n    </div>' if POSTS else
+               f'    <div class="callout"><p><b>Первые статьи скоро появятся.</b> А пока — '
+               f'<a href="{TG_CHANNEL}">Telegram-канал @profi_rulit</a></p></div>')
+    desc = f"Статьи Виктории Уткиной: {product_names()}."
+    body = f"""
+<section>
+  <div class="wrap">
+    <span class="kicker">Блог</span>
+    <h1 style="font-size:clamp(26px,3.6vw,40px);margin-bottom:26px">Статьи</h1>
+{listing}
+  </div>
+</section>
+"""
+    blog = {"@type": "Blog", **LD_BLOG, "url": SITE + BLOG_PATH, "name": f"Блог — {AUTHOR}", "description": desc,
+            "author": LD_PERSON, "isPartOf": LD_SITE, "inLanguage": "ru",
+            "blogPost": [{"@id": SITE + post_path(p) + "#article"} for p in posts_by_date()]}
+    # пустой раздел в поиск не отдаем
+    head = ("" if POSTS else '<meta name="robots" content="noindex">\n') + ld_script(
+        blog, ld_crumbs(("Главная", "/"), ("Блог", BLOG_PATH)))
+    return page(f"Блог — {AUTHOR}", body, desc, head=head)
+
+def build_post(p):
+    product = PRODUCT_BY_TAG[p["product"]]
+    upd = f' · обновлено <time datetime="{p["updated"]}">{ru_date(p["updated"])}</time>' if p.get("updated") else ""
+    faq = ""
+    if p.get("faq"):
+        faq = "\n    <h2>Частые вопросы</h2>\n" + "\n".join(
+            f'    <h3>{esc(q)}</h3>\n    <p>{esc(a)}</p>' for q, a in p["faq"])
+    tiles = [post_tile(POST_BY_SLUG[s]) for s in p.get("related", [])]
+    tiles += [case_tile(CASE_BY_SLUG[s]) for s in p.get("cases", [])]
+    tiles += [cta_tile(f"Продукт: {product['name']}", product_path(product)), cta_tile("Все статьи", BLOG_PATH)]
+    body = f"""
+<section class="case-hero">
+  <div class="wrap">
+    <a class="kicker" href="{BLOG_PATH}">Блог</a>
+    <h1>{esc(p['h1'])}</h1>
+    <p class="post-byline">{AUTHOR} · <time datetime="{p['date']}">{ru_date(p['date'])}</time>{upd}</p>
+  </div>
+</section>
+<section style="padding-top:48px">
+  <article class="wrap case-body">
+    <p class="lead">{esc(p['lead'])}</p>
+{render_case_blocks(p['blocks'], flush_top=False)}{faq}
+    <p class="post-cta"><a class="btn btn-primary" href="{product_path(product)}">{esc(p.get('cta') or product['name'])} →</a></p>
+  </article>
+</section>
+<section class="related">
+  <div class="wrap">
+    <h2>Читать дальше</h2>
+    <div class="cases-grid cols3">
+{chr(10).join(tiles)}
+    </div>
+  </div>
+</section>
+"""
+    path = post_path(p)
+    article = {"@type": "BlogPosting", "@id": SITE + path + "#article", "url": SITE + path, "mainEntityOfPage": SITE + path,
+               "headline": p["h1"], "description": p["desc"], "datePublished": p["date"],
+               "dateModified": p.get("updated") or p["date"], "author": LD_PERSON, "publisher": LD_PERSON,
+               "isPartOf": LD_BLOG, "inLanguage": "ru"}
+    first_img = re.search(r'<img[^>]+src="([^"]+)"', body)
+    if first_img:
+        article["image"] = urljoin(SITE + path, first_img.group(1))
+    nodes = [article, ld_crumbs(("Главная", "/"), ("Блог", BLOG_PATH), (p["h1"], path))]
+    if p.get("faq"):  # вопросы и ответы — те же, что видны на странице
+        nodes.append({"@type": "FAQPage", "@id": SITE + path + "#faq", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]})
+    return page(p["title"], body, p["desc"], head=ld_script(*nodes))
+
 # ─────────────────────────────── JS ───────────────────────────────
 SITE_JS = """// меню + фильтр кейсов + тема + reveal
 document.addEventListener('DOMContentLoaded', function () {
@@ -1471,6 +1605,12 @@ def main():
     pages = {"index.html": build_index(), "cases/index.html": build_cases_hub()}
     pages.update({case_path(c)[1:]: build_case(c) for c in CASES})
     pages.update({product_path(p)[1:]: build_product(p) for p in PRODUCTS})
+    blog_hub = BLOG_PATH[1:] + "index.html"
+    if POSTS:
+        pages[blog_hub] = build_blog_hub()
+        pages.update({post_path(p)[1:]: build_post(p) for p in posts_by_date()})
+    else:  # пустой раздел есть в меню, но не в карте сайта
+        write(blog_hub, build_blog_hub())
     for path, content in pages.items():
         write(path, content)
     write("assets/js/site.js", SITE_JS)
