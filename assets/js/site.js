@@ -59,4 +59,30 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('hashchange', fromHash);
     fromHash();
   }
+
+  // цели Метрики на страницах статей: переход на страницу услуги и дочитывание
+  var postEl = document.querySelector('article[data-post]');
+  if (postEl) {
+    var slug = postEl.getAttribute('data-post');
+    var goal = function (name, params) { if (typeof ym === 'function') ym(114128142, 'reachGoal', name, params); };
+    // blog_to_service: клик по любой ссылке на страницу услуги; place — кнопка в конце, ссылка в тексте или плитка
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="/products/"]') : null;
+      if (!a) return;
+      var place = a.closest('.post-cta') ? 'cta' : a.closest('article') ? 'text' : a.closest('.related') ? 'tile' : 'other';
+      goal('blog_to_service', { post: slug, place: place });
+    });
+    // blog_read: читатель дошел до блока об авторе и провел на странице не меньше минуты
+    var endMark = postEl.querySelector('.post-author') || postEl.lastElementChild;
+    if (endMark && 'IntersectionObserver' in window) {
+      var t0 = Date.now(), minRead = 60000;
+      var rd = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        rd.disconnect();
+        var wait = minRead - (Date.now() - t0);
+        setTimeout(function () { goal('blog_read', { post: slug }); }, wait > 0 ? wait : 0);
+      });
+      rd.observe(endMark);
+    }
+  }
 });

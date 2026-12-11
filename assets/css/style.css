@@ -159,7 +159,18 @@ a.tag:hover{text-decoration:none;filter:brightness(1.1)}
 .post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;font-size:14px;color:var(--ink-soft)}
 .post-byline{color:var(--ink-soft);font-size:15px}
 .case-body>h3{font-size:18px;margin:26px 0 10px}
-.post-cta{margin-top:36px}
+.post-cta{margin-top:28px}
+.case-body h2[id]{scroll-margin-top:84px}
+.post-toc{background:var(--paper);border-radius:16px;padding:18px 20px;margin:26px 0 6px}
+.post-toc b{display:block;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.case-body .post-toc ol{margin:12px 0 0;gap:7px;font-size:15.5px;line-height:1.4}
+.post-author{display:flex;gap:16px;align-items:flex-start;border-top:1px solid var(--line);margin-top:44px;padding-top:26px}
+.post-author img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:top;filter:grayscale(1);flex:none}
+.post-author b{font-size:16.5px}
+.case-body .post-author p{font-size:15px;line-height:1.55;color:var(--ink-soft);margin:4px 0 8px}
+.post-author a{font-weight:700;font-size:14.5px}
+/* статьи на главной: секция без подложки, поэтому плитке нужна рамка, как у карточек кейсов */
+.blog-home .case-tile:not(.tile-cta){border:1px solid var(--line);box-shadow:0 4px 18px rgba(20,17,46,.05)}
 
 /* ───────── страница кейса ───────── */
 .case-hero{background:var(--paper);padding:40px 0 32px}
