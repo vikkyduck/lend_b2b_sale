@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru" id="top" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<meta name="description" content="$description">
+<link rel="canonical" href="$url">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%235b4dff' d='M1 8 16 0 31 8V24L16 32 1 24Z'/%3E%3Cpath fill='%239489ff' d='M1 8 16 0 31 8 16 16Z'/%3E%3Cpath fill='%23392bbd' d='M16 16 31 8V24L16 32Z'/%3E%3C/svg%3E">
+$robots
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="vi-utkina.ru">
+<meta property="og:url" content="$url">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:image" content="$site/assets/img/vika-photo.jpg">
+<script type="application/ld+json">$schema</script>
+<script>
+try { const t=localStorage.getItem('theme');document.documentElement.dataset.theme=['light','dark'].includes(t)?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light' } catch {}
+</script>
+<style>$styles</style>
+</head>
+<body>
+$art
+<a href="#main" class="skip">Перейти к содержанию</a>
+<header class="vbar">
+  <div class="wrap bar-pane lens">
+    <a class="mark" href="$site/" aria-label="vi-utkina.ru, на главную">vi-utkina<span>.ru</span></a>
+    <nav class="desk" aria-label="На странице">
+      <a href="#zadachi">Задачи</a><a href="#demo">Примеры</a><a href="#cases">Кейсы</a><a href="#stoimost">Стоимость</a><a href="#faq">Вопросы</a>
+    </nav>
+    <div class="tools">$nav_tg
+      <button id="theme" class="orb" aria-label="Темная тема" aria-pressed="false">$i_moon$i_sun</button>
+      <button id="menu" class="orb" aria-label="Меню" aria-expanded="false" aria-controls="contents">$i_menu$i_x</button>
+    </div>
+    <nav id="contents" hidden aria-label="Все разделы">
+      <a href="#zadachi">Задачи</a><a href="#demo">Примеры</a><a href="#cases">Кейсы</a><a href="#kto-vedet">Обо мне</a>
+      <a href="#rezultat">Состав работ</a><a href="#stoimost">Стоимость</a><a href="#etapy">Этапы</a><a href="#bezopasnost">Данные</a>
+      <a href="#faq">Вопросы</a><a href="#zayavka">Связаться</a>
+      <a href="$site/#products">Все продукты</a><a href="$site/blog/">Блог</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="opening" aria-labelledby="headline">
+    <div class="wave" aria-hidden="true">$wave</div>
+    <div class="wrap">
+      <div class="vcover">
+        <div class="opening-copy">
+          <a class="vkick" href="#kto-vedet"><svg class="vcube" viewBox="0 0 200 220" aria-hidden="true"><use href="#vu-cube"/></svg>Виктория Уткина</a>
+          <h1 id="headline">$headline</h1>
+          <p class="dek">$lead</p>
+          <div class="go">$tg<a class="vbtn second lens" href="$mail" data-place="hero" data-channel="email">$i_email На почту</a></div>
+        </div>
+        <div class="coverart"><svg class="vart" viewBox="0 0 600 560" aria-hidden="true"><use href="#vu-art"/></svg></div>
+      </div>
+      <div class="strip lens">
+        <a href="#stoimost"><small>Разработка</small><strong>от 50&nbsp;000 до 350&nbsp;000&nbsp;₽</strong></a>
+        <a href="#etapy"><small>Разбор задачи</small><strong>20 минут</strong></a>
+        <a href="#etapy"><small>Подготовка сметы</small><strong>30 минут</strong></a>
+        <a href="#etapy"><small>Пилот</small><strong>от 3 дней</strong></a>
+        <a href="#zadachi" class="jump"><strong>$count задач</strong>$i_down</a>
+      </div>
+    </div>
+  </section>
+  <section id="zadachi" class="wrap chapter split">
+    <div class="rail">
+      <p class="kicker">$count задач <span>·</span> $categories направлений</p>
+      <h2>Какую работу передать агенту</h2>
+      <div class="switcher" hidden>
+        <label for="topic">Направление</label>
+        <div class="choose">
+          <select id="topic">$options<option value="all">Все направления</option></select>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <button id="show-all" type="button" class="under">Показать все задачи</button>
+      </div>
+    </div>
+    <div class="tasklist"><span class="sr" role="status" id="group-status"></span>$tasks</div>
+  </section>
+  <section id="demo" class="night chapter">
+    <div class="wrap">
+      <div class="demoheading">
+        <h2>Агенты в работе</h2>
+        <div class="tabs lens" hidden aria-label="Примеры работы агентов">$tabs</div>
+      </div>
+      $panels
+    </div>
+  </section>
+  <section id="cases" class="chapter wrap">
+    <div class="section-top"><h2>Что изменилось у клиентов</h2><a class="under" href="$site/cases/">Все кейсы $i_arrow</a></div>
+    <div class="results">$cases</div>
+  </section>
+  <section id="kto-vedet" class="bio">
+    <div class="wrap split">
+      <img class="portrait" loading="lazy" src="$portrait" alt="Виктория Уткина">
+      <div class="intro">
+        <p class="kicker">Кто ведет разработку</p>
+        <h2>Виктория Уткина</h2>
+        <p class="lead">Как Ваш эксперт за минуту понимает, что заявку стоит отклонить? С таких вопросов я начинаю работу над агентом.</p>
+        <p>Прошу показать несколько заявок и объяснить решение по каждой. Так мы находим критерии, которые команда использует каждый день, даже если их пока нет в регламенте.</p>
+        <p>Я описываю эти правила, проектирую и собираю агента. Вместе с Вашими экспертами проверяю, как он справляется с новыми задачами. Этому подходу к работе со знаниями посвящена моя книга "Эксперт под ключ".</p>
+        <div class="inline"><a href="$site/#about" class="under">Мой опыт $i_arrow</a><a href="$site/#book" class="under">О книге $i_arrow</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap chapter split" id="rezultat">
+    <div class="rail"><p class="kicker">Состав разработки</p><h2>Что получит Ваша команда</h2></div>
+    <div class="rule-list">
+      <div><h3>Работающий ИИ-агент</h3><p>Подключу согласованные источники и настрою агента под одну задачу. Например, к концу дня он соберет из переписки список договоренностей, сроков и открытых вопросов.</p></div>
+      <div><h3>Критерии проверки</h3><p>Зафиксируем, какие сведения должны попасть в результат, откуда их брать и в каких случаях запросить уточнение. На пилоте сравним работу агента с разбором Ваших экспертов.</p></div>
+      <div><h3>Порядок работы с агентом</h3><p>У команды останутся описание критериев и регламент работы с данными. Сотрудники будут знать, что агент делает сам, что нужно проверить и кто принимает решение.</p></div>
+    </div>
+  </section>
+  <section class="offer chapter" id="stoimost">
+    <div class="wrap">
+      <div class="split price-top">
+        <div><p class="kicker">Стоимость</p><h2>Сколько стоит разработка ИИ-агента</h2></div>
+        <div><p class="price">от <b>50&nbsp;000</b> до <b>350&nbsp;000&nbsp;₽</b></p>
+          <p>Стоимость зависит от числа источников, готовности критериев, требований к данным и объема проверки. На разборе определим, достаточно ли одного агента или задачу лучше разделить между несколькими.</p>
+        </div>
+      </div>
+      <h3 class="formats-title">Как можно работать со мной</h3>
+      <div class="formats lens">
+        <div><h4>Разработка и передача</h4><p>Соберу агента по Вашим правилам, проверю вместе с экспертами и передам решение Вашей команде.</p></div>
+        <div><h4>Настройка и сопровождение</h4><p>Настрою агента и продолжу работать с ним после запуска. Договоримся, что и как часто нужно проверять и обновлять.</p></div>
+        <div><h4>Покупка коробочного решения</h4><p>Если для Вашей задачи есть готовое решение, сверим его возможности с Вашим процессом до покупки.</p></div>
+      </div>
+      <div class="price-foot"><p>Указанный диапазон относится к разработке. Цену готового решения, настройку, сопровождение и расходы на работу моделей обсудим отдельно для выбранного варианта.</p>$tg_price</div>
+    </div>
+  </section>
+  <section class="chapter wrap split" id="etapy">
+    <div class="rail"><p class="kicker">Этапы</p><h2>Как проходит разработка</h2><p>Начнем с одной задачи. Техническое задание заранее готовить не нужно.</p></div>
+    <ol class="steps">
+      <li><div><h3>Разбор задачи</h3><p>Вы рассказываете, на какую работу у команды уходит время. Я уточняю, какие данные есть и что Вы хотите получать на выходе.</p></div><b>20 минут</b></li>
+      <li><div><h3>План пилота и смета</h3><p>После разбора я подготовлю смету и предложу, на каких примерах проверить агента. Вы согласуете объем работы.</p></div><b>30 минут</b></li>
+      <li><div><h3>Сборка и пилот</h3><p>Ваши эксперты объясняют критерии и выбирают задачи для проверки. Я настраиваю агента. Вместе разбираем расхождения и повторяем проверку после правок.</p></div><b>От 3 дней</b></li>
+      <li><div><h3>Запуск в команде</h3><p>Когда результаты соответствуют согласованным критериям, передаю агента команде или беру его на сопровождение.</p></div></li>
+    </ol>
+  </section>
+  <section class="wrap split safety" id="bezopasnost">
+    <h2>Данные и&nbsp;ответственность</h2>
+    <div>
+      <p class="lead">Агент готовит оценку или черновик. Решение принимает человек. Если данных для вывода не хватает, агент отмечает пробел и передает вопрос сотруднику.</p>
+      <details class="security"><summary><h3>Для ИТ и службы безопасности $i_plus</h3></summary>
+        <div><p>До запуска согласуем, какие данные может читать агент, что нужно обезличить и кому доступен результат. Правила передачи данных зафиксируем в регламенте.</p>
+        <p>Вместе с Вашими ИТ-специалистами выберем модель и место обработки данных. Агент может работать в инфраструктуре Вашей компании или на моем сервере. Для самостоятельного размещения обсудим передачу кода.</p></div>
+      </details>
+    </div>
+  </section>
+  <section class="wrap chapter split" id="faq">
+    <div class="rail"><p class="kicker">Вопросы и ответы</p><h2>До начала проекта</h2></div>
+    <div class="faq">$questions</div>
+  </section>
+  <section id="zayavka" class="closing chapter">
+    <div class="wrap split">
+      <div><p class="kicker">Связаться со мной</p><h2>Какую задачу Вы хотите обсудить?</h2></div>
+      <div>
+        <p class="lead">Напишите, что Вы делаете вручную и сколько времени это занимает. Достаточно пары предложений без конфиденциальных данных.</p>
+        <p>Отвечу сразу. За 20 минут разберем задачу и решим, нужен ли агент. Если достаточно шаблона или регламента, скажу об этом на встрече.</p>
+        <div class="go">$tg_end<a class="under" href="$mail" data-place="footer" data-channel="email">$email</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="foot-top"><a class="mark" href="$site/">vi-utkina<span>.ru</span></a><a class="under back" href="#top">Наверх $i_down</a></div>
+  <div class="legal"><span>ИП Уткина Виктория Викторовна<br>ИНН 771586055972</span>
+    <a href="$site/personal-data.html">Политика конфиденциальности</a>
+    <a href="$site/consent_pd.html">Согласие на обработку данных</a>
+    <a href="$site/pub_oferta.html">Публичная оферта</a></div>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-label">
+  <div class="viewer-head"><h2 id="viewer-label">Пример работы</h2><button class="orb" aria-label="Закрыть изображение" autofocus>$i_x</button></div>
+  <div class="paper" tabindex="0" role="region" aria-label="Увеличенное изображение с прокруткой"><img alt=""></div>
+</dialog>
+<script>$scripts</script>
+$analytics</body>
+</html>
